@@ -1,0 +1,38 @@
+# Ignore a specific file
+.env
+local_config.yml
+
+# Ignore all files with a specific extension
+*.log
+*.pdf
+*.qgz
+*.ods
+
+# Ignore entire directories (use a trailing slash)
+slide_imgs/
+chapters/images/
+0 - Diário de pesquisa/images/
+Python/.gcloudsdk/
+R/main/.Rproj.user/
+R/main/skills
+QGIS/
+
+# Ignore files only in the root directory (not in subdirectories)
+/temp_script.py
+/TODO.md
+
+# Negation: Track a specific file even if its extension is ignored
+*.csv
+!final_dataset.csv
+
+# Ignore specific paths using wildcards
+data/**/*.tmp
+
+# Common OS & Editor files
+.DS_Store
+.directory
+*~
+.vscode/
+main_comments.pdf
+0 - Diário de pesquisa/utils.typ
+.typstify/
