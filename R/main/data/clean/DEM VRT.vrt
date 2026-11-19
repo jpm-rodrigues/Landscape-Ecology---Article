@@ -1,0 +1,78 @@
+<VRTDataset rasterXSize="71227" rasterYSize="82933">
+  <SRS dataAxisToSRSAxisMapping="2,1">GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]</SRS>
+  <GeoTransform> -6.0472698464829541e+01,  2.6949458523585647e-04,  0.0000000000000000e+00, -2.3319366460458659e+00,  0.0000000000000000e+00, -2.6949458523585647e-04</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1">
+    <Metadata>
+      <MDI key="STATISTICS_APPROXIMATE">YES</MDI>
+      <MDI key="STATISTICS_MINIMUM">1.2527832984924</MDI>
+      <MDI key="STATISTICS_MAXIMUM">1687.119140625</MDI>
+      <MDI key="STATISTICS_MEAN">492.83340435925</MDI>
+      <MDI key="STATISTICS_STDDEV">166.67437384612</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
+    <ColorInterp>Gray</ColorInterp>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000000000-0000000000.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="32768" />
+      <DstRect xOff="0" yOff="0" xSize="32768" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000000000-0000032768.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="32768" />
+      <DstRect xOff="32768" yOff="0" xSize="32768" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000000000-0000065536.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5691" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5691" ySize="32768" />
+      <DstRect xOff="65536" yOff="0" xSize="5691" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000032768-0000000000.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="32768" />
+      <DstRect xOff="0" yOff="32768" xSize="32768" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000032768-0000032768-003.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="32768" />
+      <DstRect xOff="32768" yOff="32768" xSize="32768" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000032768-0000065536.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5691" RasterYSize="32768" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5691" ySize="32768" />
+      <DstRect xOff="65536" yOff="32768" xSize="5691" ySize="32768" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000065536-0000000000.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="17397" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="17397" />
+      <DstRect xOff="0" yOff="65536" xSize="32768" ySize="17397" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000065536-0000032768.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="32768" RasterYSize="17397" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="32768" ySize="17397" />
+      <DstRect xOff="32768" yOff="65536" xSize="32768" ySize="17397" />
+    </SimpleSource>
+    <SimpleSource resampling="nearest">
+      <SourceFilename relativeToVRT="0">/home/jpmr/Mestrado/5. GIS/COPERNICUS 30M DEM/copernicus_dem_cerrado-0000065536-0000065536.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5691" RasterYSize="17397" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5691" ySize="17397" />
+      <DstRect xOff="65536" yOff="65536" xSize="5691" ySize="17397" />
+    </SimpleSource>
+  </VRTRasterBand>
+</VRTDataset>
