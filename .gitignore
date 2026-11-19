@@ -6,7 +6,8 @@ local_config.yml
 *.log
 *.pdf
 *.qgz
-*.ods
+*.odsUpdate a lot
+
 
 # Ignore entire directories (use a trailing slash)
 slide_imgs/
@@ -51,3 +52,5 @@ main_comments.pdf
 Python/
 R/main/data/raw/mapbiomas_serie
 R/main/forest_dinamics.png
+R/main/.RData
+R/main/.Rhistory
