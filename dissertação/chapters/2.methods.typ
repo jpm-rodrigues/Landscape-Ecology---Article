@@ -25,7 +25,7 @@
 
   #[
     _PlanetScope_:
-    A empresa de imagem de satélites Planet possui mais de 200 satélites que fornecem imagens diárias de todo o planet em altas resoluções (3\~4m). Apesar de as imagens serem comercializadas a alto custo, a Planet disponibiliza o acesso à essas imagens de graça para fins acadêmicos por meio do seu #abrev([Programa de Educação e Pesquisa (_Education and Research Program_)]).
+    A empresa de imagem de satélites Planet possui mais de 200 satélites que fornecem imagens diárias de todo o planet em altas resoluções (3~4m). Apesar de as imagens serem comercializadas a alto custo, a Planet disponibiliza o acesso à essas imagens de graça para fins acadêmicos por meio do seu #abrev([Programa de Educação e Pesquisa (_Education and Research Program_)]).
     O programa dá acesso a até 3,000km² por mês de imagens obtidas dos satélites das missões RapidEye e PlanetScope. As imagens utilizadas para esse trabalho foram obtidas da frota de satélite _Dove_ e o instrumento _SuperDove_.
   ] <projetos-paralelos> // Parágrafo de sobre aquisição de imagens no Planet
   #post-it(
@@ -35,8 +35,8 @@
 == Análise de Uso e Cobertura do Solo
     Os dados de LULC foram analisados em intervalos de cinco anos, de 1985 até 2025, resultando na análise de 9 anos (1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025). Esse intervalo de resolução temporal permite a análise de mudanças estruturais na paisagem em escalas de tempo maiores sem perder a capacidade de diferenciação estrutural, e reduz a demanda computacional necessária para análise das métricas da paisagem @morales2026.
     #[// Apud
-      - Alta autocorrelação temporal e diferenciação estrutural limitada à nível de paisagem (#ref([\@kennedy2018]))
-      - Esse intervalo espacial permite a análise em análises de fragmentação e conectividade, onde mudanças estruturais na paisagem ocorrem geralmente em maiores escalas de tempo. (#ref([\@song2018 \@vogelmann2012 \@winkler2021]))] <nota>
+      - Alta autocorrelação temporal e diferenciação estrutural limitada à nível de paisagem (#ref([@kennedy2018]))
+      - Esse intervalo espacial permite a análise em análises de fragmentação e conectividade, onde mudanças estruturais na paisagem ocorrem geralmente em maiores escalas de tempo. (#ref([@song2018 @vogelmann2012 @winkler2021]))] <nota>
 
     As análises de uso e cobertura do solo foram realizadas utilizando a métrica de proporção da paisagem (PLAND), que calcula a porcentagem de área que cada classe de uso e cobertura ocupa na paisagem, por meio da biblioteca _landscapemetrics_ @landscapemetrics, versão 2.2.1, em ambiente virtual R, versão 4.5.2.
 
@@ -46,10 +46,10 @@
   === Reclassificação
     Para simplificar a análise em classes representativas de cada uso e cobertura, as classes presentes na área do estudo da Coleção 11 do MapBiomas foram reclassificadas. A @id-reassign apresenta as reclassificações realizadas.
 
-    As classes de campo alagado e área pantanosa; formação campestre e afloramento rochoso foram classificadas em uma única classe de formação campestre.
-    O único cultivo que possuia uma classe própria foi a Soja, que foi agrupada com as outras Lavouras Perenes. // Talvez reagrupar tudo em uma única lavoura.
+    As classes de campo alagado e área pantanosa, formação campestre e afloramento rochoso foram classificadas em uma única classe de formação campestre.
+    As classes agrícolas presentes no mapeamento original (Soja, Outras Lavouras Temporárias e Outras Lavouras Perenes) foram unificadas em uma única classe de Agricultura (ID 7).
 
-    #id_reassign <id-reassign> // Tabela de reclassificação (vide table.ytp)
+    #id_reassign <id-reassign> // Tabela de reclassificação (vide table.typ)
 
 
 
@@ -187,6 +187,7 @@ Foi utilizado um modelo de classificação não supervisionado, foi utilizado um
   == Modelagem conectividade funcional para polinizadores do Pequi.
   Encontrei alguns artigos sobre polinização do pequi @dias2017  @amaral2018 @collevatti2010, e alguns artigos sobre a movimentação de morcegos na paisagem @aguiar2014 e efeitos de mudança de habitat sobre morcegos @deoliveira2017,
   e mudanças climáticas sobre o pequi @silva2019 @vitorino2020.
+
 
 
 

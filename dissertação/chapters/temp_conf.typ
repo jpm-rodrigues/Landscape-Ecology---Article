@@ -6,9 +6,9 @@
 // List indentation
 #let conf(doc) = {
   set list(
-    indent: 1.5em, 
+    indent: 1.5em,
   )
-  
+
   doc
 }
 
@@ -48,4 +48,46 @@
       )
     }
   )
+}
+
+
+// Elsupb stuf
+//
+// // conf.typ (or entry.typ)
+#let my-template(
+  title: [],
+  authors: (),
+  affiliations: (:),
+  body,
+) = {
+  // 1. Render Title
+  align(center)[
+    #text(size: 16pt, weight: "bold")[#title]
+    #v(0.8em)
+
+    // 2. Render Authors with superscript affiliation keys
+    #for (i, author) in authors.enumerate() [
+      #author.name
+      // Handle either a single affiliation string ("a") or multiple (("a", "b"))
+      #let keys = if type(author.affiliation) == array {
+        author.affiliation
+      } else {
+        (author.affiliation,)
+      }
+      #super(keys.join(","))
+      // Add comma between authors
+      #if i < authors.len() - 1 [, ]
+    ]
+
+    #v(0.6em)
+
+    // 3. Render Affiliations list matched by key
+    #set text(size: 9pt, style: "italic")
+    #for (key, inst) in affiliations.pairs() [
+      #super[#key] #inst \
+    ]
+  ]
+
+  v(1.5em)
+  body
 }

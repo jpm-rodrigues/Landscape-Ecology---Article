@@ -19,7 +19,7 @@ target_crs <- "EPSG:31983"  # SIRGAS 2000 / UTM zone 23S
 target_res <- 30            # metres (nominal MapBiomas/Landsat resolution)
 
 # 1. Load the reclassification table from the xlsx file
-reclass_df <- read_xlsx("data/raw/Mapbiomas classes reclassification.xlsx")
+reclass_df <- read_xlsx("data/raw/Mapbiomas classes reclassification_v2.xlsx")
 reclass_matrix <- as.matrix(reclass_df[, c("Mapbiomas 11 ID", "Novo ID")])
 
 # 2. Path to MapBiomas TIF files

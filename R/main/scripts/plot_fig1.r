@@ -79,5 +79,5 @@ p <- ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels
 
 plot(p)
 
-ggsave("LULC_analysis.png", width = 8, height = 4.5, units = "in", dpi = 300)
+ggsave("output/LULC_analysis.png", width = 8, height = 4.5, units = "in", dpi = 300)
 # 

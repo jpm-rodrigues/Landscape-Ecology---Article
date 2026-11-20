@@ -8,12 +8,12 @@
 == Composição da paisagem e mudança no uso e cobertura do solo
 A paisagem de estudo, com 148.092 ha, passou por uma reorganização expressiva entre 1985 e 2025 (@LULC-analysis). A cobertura de formação florestal declinou de 22,75% (33.698 ha) para 13,68% (20.252 ha), uma redução de 39,9%. Quase toda a queda ocorreu no primeiro intervalo: a formação florestal passou a 16,54% em 1990 e a 14,94% em 1995, e a partir de 2000 variou entre 12,9% e 14,1% da paisagem.
 
-A silvicultura foi a principal mudança de uso da terra. Sua área cresceu cerca de 16 vezes, de 0,54% (806 ha) em 1985 para 8,66% (12.821 ha) em 2025, com a maior parte da expansão entre 2005 e 2015. A pastagem, classe matricial da paisagem, variou entre 55,9% e 65,3% ao longo da série, com pico em 1995 e redução para 56,5% em 2025.
+A silvicultura foi a principal mudança de uso da terra. Sua área cresceu cerca de 16 vezes, de 0,54% (806 ha) em 1985 para 8,66% (12.821 ha) em 2025, com a maior parte da expansão entre 2005 e 2015. A pastagem, classe matricial da paisagem, variou entre 55,9% e 65,3% ao longo da série, com pico em 1995 e redução para 56,5% em 2025. A agricultura (classe unificada reunindo soja e outras lavouras temporárias e perenes) também apresentou expansão expressiva, passando de 0,12% (177 ha) em 1985 para 3,06% (4.532 ha) em 2025 — um aumento de mais de 25 vezes, concentrado principalmente a partir dos anos 2000.
 
 Somadas, as formações florestal e savânica, que representam a vegetação nativa arbórea, ocupavam 31,1% da paisagem em 1985, 21,8% em 1990 e 19,1% em 1995. Desde então a proporção se manteve entre 19,0% e 20,8%, e foi de 20,5% em 2025.
 
 // #figtable(
-//   caption: [Proporção (%) de cada classe de uso e cobertura do solo na paisagem de Pontinha em anos selecionados. Demais classes (água, mineração e lavouras) não são apresentadas.],
+//   caption: [Proporção (%) de cada classe de uso e cobertura do solo na paisagem de Pontinha em anos selecionados. Demais classes (água e mineração) não são apresentadas.],
 //   columns: (auto, auto, auto, auto, auto, auto),
 //   headers: ([*Classe*], [*1985*], [*1995*], [*2005*], [*2015*], [*2025*]),
 //   [Formação florestal], [22,75], [14,94], [13,45], [13,81], [13,68],
@@ -21,6 +21,7 @@ Somadas, as formações florestal e savânica, que representam a vegetação nat
 //   [Formação campestre], [8,96], [8,94], [9,56], [8,84], [7,65],
 //   [Silvicultura], [0,54], [3,02], [3,76], [7,99], [8,66],
 //   [Pastagem], [55,87], [65,26], [63,00], [57,93], [56,52],
+//   [Agricultura], [0,12], [0,14], [0,97], [1,79], [3,06],
 //   [Área urbanizada], [2,42], [2,22], [1,92], [1,98], [2,20],
 // ) <tab-composicao>
 
@@ -74,9 +75,9 @@ Já a agregação da floresta diminuiu quase continuamente: o índice de agrega�
 ])
 
 == Padrões nas demais classes e na paisagem
-Outras classes mostraram trajetórias próprias. A formação campestre perdeu manchas de forma acentuada (de 1.655 para 524 manchas ao longo da série), enquanto a área média de cada mancha aumentou de 8,0 para 24,6 ha em 2015 e recuou para 21,6 ha em 2025, o que sugere consolidação seguida de perda de área, e não fragmentação. A silvicultura passou de 57 para 293 manchas, com formas cada vez mais compactas (AI de 88,4% para 94,1%). A formação savânica apresentou aumento de AI após 1995 (de 77,6% para 80,5%), mas sem tendência estatisticamente significativa (ρ de Spearman entre 0,17 e 0,38, p > 0,3).
+Outras classes mostraram trajetórias próprias. A formação campestre perdeu manchas de forma acentuada (de 1.655 para 524 manchas ao longo da série), enquanto a área média de cada mancha aumentou de 8,0 para 24,6 ha em 2015 e recuou para 21,6 ha em 2025, o que sugere consolidação seguida de perda de área, e não fragmentação. A silvicultura passou de 57 para 293 manchas, com formas cada vez mais compactas (AI de 88,4% para 94,1%). A agricultura aumentou de 4 manchas em 1985 para 310 manchas em 2025, com alto grau de agregação (AI de 91,4%), consolidando-se como um novo componente antrópico expressivo na paisagem. A formação savânica apresentou aumento de AI após 1995 (de 77,6% para 80,5%), mas sem tendência estatisticamente significativa (ρ de Spearman entre 0,17 e 0,38, p > 0,3).
 
-Na escala da paisagem, o número total de manchas caiu de 7.165 em 1985 para 5.828 em 1995 e voltou a subir para 6.544 em 2025 (+12,3% desde 1995). A agregação da paisagem aumentou de 89,5% em 1985 para 91,7% em 1995 e permaneceu nesse patamar até 2010, voltando a cair para 90,6% em 2025, indicando que a matriz se tornou novamente mais fragmentada após 2010.
+Na escala da paisagem, o número total de manchas caiu de 7.165 em 1985 para 5.828 em 1995 e voltou a subir para 6.479 em 2025 (+11,2% desde 1995). A agregação da paisagem aumentou de 89,5% em 1985 para 91,7% em 1995 e permaneceu nesse patamar até 2010, voltando a cair para 90,7% em 2025, indicando que a matriz se tornou novamente mais fragmentada após 2010.
 
 #[
   #bibliography("../refs.bib", style: "apa")

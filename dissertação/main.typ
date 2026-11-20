@@ -1,112 +1,112 @@
 #import "@local/diretrizes-UFMG:0.0.0": *
-#import "etc/tables.typ"
-// numbering para formulas (permite citar)
-#set math.equation(numbering: "(1)")
+#import "confs/temp_conf.typ": *
+#import "confs/utils.typ": *
 
-// Change "Figure" to your desired text (e.g., "Fig." or "Figura")
+#let orientadores = ("Maria Auxiliadora Drumond", "Sónia Carvalho Ribeiro")
+#let doc-title = [Estabilidade aparente e reorganização estrutural: mudança de uso e cobertura do solo e dinâmica dos remanescentes florestais na paisagem do Território Quilombola de Pontinha]
+
+#set document(
+  title: doc-title,
+  author: ("João Pedro Machado Rodrigues"),
+)
+
+#set text(lang: "pt", region: "br")
+#set page(
+  paper: "a4",
+  margin: (top: 2cm, left: 2cm, right: 2cm, bottom: 2cm),
+  numbering: "1",
+)
+#set par(justify: true)
+#set math.equation(numbering: "(1)", supplement: [Eq.])
 #set figure(supplement: [Fig.])
 
-// Change "Equation" to your desired text (e.g., "Eq." or "Equação")
-#set math.equation(supplement: [Eq.])
+#show figure.where(kind: table): set figure.caption(position: top)
+#show figure.where(kind: figure): set figure.caption(position: top)
 
-// text
-#set text(lang: "pt", region:"br")
-#set page(
-    paper: "a4",
-    margin: (top: 2cm, left: 2cm, right: 2cm, bottom: 2cm),
-  )
-// main.typ document metadata
-#let orientadores = ("Maria Auxiliadora Drumond", "Sónia Carvalho Ribeiro")
-#set document(
-  title: [Paisagem passadas e cenários futuros:  uma avaliação histórica da mudança do uso e cobertura do solo na Paisagem de Pontinha e seus impactos em serviços ecossistêmicos.],
-  author: ("João Pedro Machado Rodrigues"),
-  )
-// // Capa de rosto
-// #show: ufmg-capa-rosto.with(
-  // unidade: "Instituto de Ciências Biológicas",
-  // programa: "Progama de Pós-graduação em Ecologia, Conservação e Manejo da Vida Silvestre",
-  // autor: [#context document.author.join(", ")],
-  // titulo: "Projeto de Pesquisa",
-  // subtitulo: none,
-  // local: "Belo Horizonte",
-  // ano: "2026",
-  // natureza: "",
-  // orientador: "Maria Auxiliadora Drumond",
-  // coorientador: "Sónia Carvalho Ribeiro",
-  // )
-
-
-// Configurações
-#import "confs/temp_conf.typ": *
-#set page(numbering: "1")
-#show: conf
-#set par(justify: true)
-// Legendas
-// Tabelas acima
-#show figure.where(kind: table): set figure.caption(
-  position: top,
-)
-// Figuras abaixo
-#show figure.where(kind: figure): set figure.caption(
-  position: top,
+// Metadados dos autores
+#let authors = (
+  (
+    name: "João Pedro Machado Rodrigues",
+    affiliation: "a",
+    email: "joaopedromachadorodrigues@gmail.com",
+    is-corresponding: true,
+  ),
+  (
+    name: "Maria Auxiliadora Drumond",
+    affiliation: ("b", "c"),
+  ),
+  (
+    name: "Sónia Carvalho Ribeiro",
+    affiliation: "d",
+  ),
 )
 
-// Início do meu rolê de diário
-//#include "confs/querys.typ"
-//#pagebreak()
+#let affiliations = (
+  a: "Programa de Pós-Graduação em Ecologia, Conservação e Manejo da Vida Silvestre, Instituto de Ciências Biológicas, Universidade Federal de Minas Gerais",
+  b: "Departamento de Genética, Ecologia e Evolução, Instituto de Ciências Biológicas, UFMG",
+  c: "Laboratório de Manejo e Conservação da Fauna Silvestre, ICB, UFMG",
+  d: "Centro de Sensoriamento Remoto, IGC, UFMG"
+)
 
-// Início do Texto
+#let resumo = [
+  A conversão de vegetação nativa em pastagens, silvicultura e agricultura é o principal vetor de perda e fragmentação de habitats na paisagem do Território Quilombola de Pontinha (Paraopeba e Caetanópolis, MG). Este trabalho caracterizou a mudança de uso e cobertura do solo e a reorganização estrutural dos remanescentes florestais em nove datas entre 1985 e 2025, com base na Coleção 11 do MapBiomas (30 m), seguindo a proposição de que a estabilidade aparente da cobertura florestal pode ocultar reorganização estrutural. A área florestal declinou de 22,75% (33.698 ha) para 13,68% (20.252 ha) da paisagem (148.092 ha), com a maior parte da queda concentrada no intervalo 1985–1995. A silvicultura cresceu cerca de 16 vezes (de 806 para 12.821 ha) e a agricultura expandiu mais de 25 vezes (de 177 para 4.532 ha). A soma de formações florestal e savânica manteve-se entre 19,0% e 20,8% da paisagem de 1995 a 2025, mas as manchas acima de 400 ha passaram de 12 para 4 e a sua participação na área florestal caiu de 43,6% para 11,1%, enquanto a agregação florestal diminuiu continuamente (AI de 87,7% para 83,2%). A floresta persistente, presente desde 1985, reduziu-se de 92,9% para 58,7% da cobertura florestal, e a floresta em regeneração passou a responder por 41,3% (84 km²). No último intervalo (2020–2025), a taxa de perda sobre a área disponível foi quatro vezes maior na floresta em regeneração (11,0%) do que na persistente (2,7%). Os resultados constituem a linha de base estrutural para a modelagem da conectividade funcional para os polinizadores do pequi (_Caryocar brasiliense_) e para a discussão de políticas públicas incidentes sobre o território, incluindo a regularização fundiária em curso no INCRA há mais de 20 anos e os instrumentos de proteção do pequizeiro e das comunidades tradicionais.
+]
 
-// Título, disciplina e autores
-#text(size:10pt, title())
-*Discente*: \
-#context document.author.join(", ")\
-*Orientadoras*: \
-#context orientadores.join("
-")
+#set heading(numbering: "1.1.")
 
-= Resumo
-Rasters de uso e cobertura do solo da coleção histórica (1985-2025) na resolução 30m para a região de Pontinha (Caetanópolis e Paraopeba) foram obtidos, e script no R para calcular métricas da paisagem já operacional.
-Imagens de satélite em resolução 3m estão disponíveis e Modelos de Classificação de Uso e Cobertura de solo para classifica-las já estão operacionais, mas sendo necessário ajustes para melhorar o resultado.
-Minha pergunta inicial era como as diferentes governanças na área de estudo influenciaram na LUCC, fragmentação e entrega de serviços ecossistêmicos (comparando território efetivamente ocupado e território total do quilombo, bem como outras áreas do município).
-Ainda não sei muito bem como avaliar a LUCC. Para a avaliação de serviços ecossistêmicos, analisei a suite de modelos InVEST, mas não senti que os modelos não apresentam muita relevância para a comunidade (exceto modelos de avaliação de risco e geração de cenário, que não estão ligados a serviços ecossistêmicos).
-Dessa maneira, recentemente tenho pensado em modelar a conectividade funcional da paisagem para morcegos nectarívoros, o que acredito ser mais relevante para pontinha, com foco em avaliar a resiliência da cadeia produtiva e manutenção das práticas tradicionais, e realizar a co-criação de cenários com a comunidade.
-
-#set heading(numbering: "1.1.") // ta aqui para não contar como página
+// Aplica cabeçalho com título e autores
+#show: article.with(
+  title: doc-title,
+  authors: authors,
+)
 
 #line(length: 100%, stroke: 0.3pt)
+#v(0.5em)
 
+// Abstract e palavras-chave em forma de grid
+#grid(
+  columns: (1fr, 2fr),
+  gutter: 1.5em,
+  [
+    *Palavras-chave:* \
+    Ecologia da paisagem \
+    Fragmentação Florestal \
+    Território Quilombola \
+    _Caryocar brasiliense_ \
 
-#outline(depth: 2)
+    #v(0.8em)
+    *Afiliações:* \
+    #render-affiliations(affiliations)
+  ],
+  [
+    #heading(outlined: false, numbering: none)[Resumo]
+    #resumo
+  ]
+)
+
+#v(0.5em)
+// #line(length: 100%, stroke: 0.3pt)
+
+// #outline(depth: 2)
 #pagebreak()
 
 // Hide anything tagged with <skip>
-// Desativar isso para poder juntar numa bibliografia única no final
 #show <skip>: none
 #show <nota>: none
 #show <post-it>: none
 #show <projetos-paralelos>: none
 #show <citation-needed>: none
 
-
 // CAPÍTULOS
-// #include "chapters/1.intro.typ"
+#include "chapters/1.intro.typ"
 #include "chapters/2.methods.typ"
 #include "chapters/3.results.typ"
 #include "chapters/4.discussion.typ"
 
 #pagebreak()
-TIRAR DEPOIS PRA JUNTAR NUM DOC SÓ SEM BIBLIOGRAFIA NO MEIO
-// Não vai funcionar por enquanto por conta de bibliografias duplicadas
 = Referências Bibliográficas
 #bibliography(
-  (
-    "refs.bib",
-    // "chapters/refs/1_intro.bib",
-    // "chapters/refs/2_methods.bib",
-    // "chapters/refs/3_results.bib",
-    // "chapters/refs/4_discussion.bib"
-   ),
+  ("refs.bib"),
   style: "apa",
   title: none,
   full: false
