@@ -51,21 +51,23 @@ p2 <- ggplot(df_plot2, aes(x = factor(Year), y = Area, fill = Category)) +
 # ---------------------------------------------------------
 # 3. Persistent vs Regenerating Proportion (Bottom Right Plot)
 # ---------------------------------------------------------
-# Using stable and gain as proxies for the remaining forest composition[cite: 4]
+# Persistent = forest present in 1985 and never lost since; Regenerating = all
+# other forest (total forest - persistent), i.e. the cumulative result of gains.
+# (Persistent + Gain of the last interval would omit regeneration from earlier
+# intervals and does not add up to the total forest cover.)
 df_plot3 <- df_fig4 %>%
   filter(Year > 1986) %>%
-  mutate(Total_Forest = Persistent_km2 + Gain_km2,
-         Perc_Persistent = (Persistent_km2 / Total_Forest) * 100,
-         Perc_Regenerating = (Gain_km2 / Total_Forest) * 100) %>%
-  select(Year, Persistent_km2, Gain_km2, Perc_Persistent, Perc_Regenerating) %>%
-  pivot_longer(cols = c(Persistent_km2, Gain_km2), names_to = "Category", values_to = "Area") %>%
+  mutate(Perc_Persistent = (Persistent_km2 / Forest_km2) * 100,
+         Perc_Regenerating = (Regenerating_km2 / Forest_km2) * 100) %>%
+  select(Year, Persistent_km2, Regenerating_km2, Perc_Persistent, Perc_Regenerating) %>%
+  pivot_longer(cols = c(Persistent_km2, Regenerating_km2), names_to = "Category", values_to = "Area") %>%
   mutate(Percentage = ifelse(Category == "Persistent_km2", Perc_Persistent, Perc_Regenerating),
-         Category = factor(Category, levels = c("Gain_km2", "Persistent_km2")))
+         Category = factor(Category, levels = c("Regenerating_km2", "Persistent_km2")))
 
 p3 <- ggplot(df_plot3, aes(x = factor(Year), y = Area, fill = Category)) +
   geom_bar(stat = "identity") +
   geom_text(aes(label = round(Percentage, 1)), position = position_stack(vjust = 0.5), color = "white", size = 3) +
-  scale_fill_manual(values = c("Persistent_km2" = "#2e5c31", "Gain_km2" = "#b5d3a5"),
+  scale_fill_manual(values = c("Persistent_km2" = "#2e5c31", "Regenerating_km2" = "#b5d3a5"),
                     labels = c("Floresta em Regeneração", "Floresta Persistente")) +
   labs(title = "Proporção de Floresta Persistente/em Recuperação", 
        subtitle = "Valores internos à barra expressos em %", # Added commentary
@@ -82,5 +84,6 @@ final_plot <- p1 + (p2 / p3) +
 # Display the combined figure
 final_plot
 
-ggsave("forest_dynamics.png", width = 16, height = 9, dpi = 300, scale = 0.8)
+dir.create("output/utm", recursive = TRUE, showWarnings = FALSE)
+ggsave("output/utm/forest_dynamics.png", width = 16, height = 9, dpi = 300, scale = 0.8)
 

@@ -24,9 +24,3 @@ id_colors <- c("1" = "#1f8d49",
                "9" = "#9c0027",
                "10" = "#2532e4")
 
-# Pegando datas do spatraster
-layer_dates <- tibble(
-  layer = 1:nlyr(rasters_proj),
-  date = str_extract(names(rasters_proj), "\\d{4}")
-)
-

@@ -9,4 +9,4 @@
 #let event_gain = $ "Ganho"_n = "Floresta"_n - "Floresta"_(n-1) $
 #let event_loss = $ "Perda"_n = "Floresta"_(n-1) - "Floresta"_n $
 #let persistent_loss = $ "Perda persistente"_n = "Perda"_n dot "Estável"_(n-1) $
-#let regenerating_loss = $ "Perda regeneração"_n = "Perda Regeneração"_n dot "Ganho"_(n-1) $
+#let regenerating_loss = $ "Perda regeneração"_n = "Perda"_n dot (1 - "Persistente"_(n-1)) $

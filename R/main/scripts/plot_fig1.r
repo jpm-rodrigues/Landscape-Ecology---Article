@@ -5,7 +5,6 @@ library(shadowtext)
 
 # Pegando so o que eu preciso e pivotando
 pland_analysis <- resultados |>
-  left_join(layer_dates, by = "layer") |>  
   select(date, class, metric, value) |>
   pivot_wider(names_from = metric, values_from = value) |>
   unnest(cols = c(pland)) |>
@@ -48,7 +47,7 @@ ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels = na
 # install.packages("ggrepel")
 library(ggrepel)
 
-ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels = names(id_names)))) +
+p <- ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels = names(id_names)))) +
   geom_col() +
   geom_text_repel(
     aes(label = ifelse(pland >= 1, round(pland, 2), "")),
@@ -77,6 +76,8 @@ ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels = na
   theme(
     legend.position = "bottom"
   )
+
+plot(p)
 
 ggsave("LULC_analysis.png", width = 8, height = 4.5, units = "in", dpi = 300)
 # 

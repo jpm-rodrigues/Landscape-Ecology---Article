@@ -93,7 +93,7 @@ Dessa maneira, recentemente tenho pensado em modelar a conectividade funcional d
 // #include "chapters/1.intro.typ"
 #include "chapters/2.methods.typ"
 #include "chapters/3.results.typ"
-// #include "chapters/4.discussion.typ"
+#include "chapters/4.discussion.typ"
 
 #pagebreak()
 TIRAR DEPOIS PRA JUNTAR NUM DOC SÓ SEM BIBLIOGRAFIA NO MEIO

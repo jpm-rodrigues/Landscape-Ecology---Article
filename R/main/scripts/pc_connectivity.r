@@ -93,7 +93,7 @@ forest_class_id <- 1
 patch_directions <- 8
 
 # Output directory
-output_dir <- "output"
+output_dir <- "output/utm"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 # =============================================================================
@@ -232,7 +232,7 @@ message("Loading reclassified LULC rasters...")
 
 # Load reclassified rasters
 reclass_files <- list.files(
-  "data/raw/5y_reclassify/",
+  "data/raw/5y_reclassify_utm/",
   pattern = "\\.tif$",
   full.names = TRUE
 )
@@ -257,8 +257,9 @@ message(sprintf("Using year %d for sensitivity analysis...", sens_year))
 
 r_sens <- rast(reclass_files[sens_year_idx])
 
-# Project to UTM for metric distance calculations
-r_proj <- project(r_sens, "EPSG:31983", method = "near")
+# Rasters are already projected (EPSG:31983, 30 m) by class_reclassify.r
+stopifnot(!is.lonlat(r_sens))
+r_proj <- r_sens
 
 # Create binary forest raster
 r_forest <- classify(r_proj, cbind(forest_class_id, 1), others = 0)
@@ -346,9 +347,9 @@ for (yr_idx in seq_along(years)) {
   yr <- years[yr_idx]
   message(sprintf("  Processing year %d ...", yr))
 
-  # Load, project, binarize
+  # Load (already projected), binarize
   r_yr <- rast(reclass_files[yr_idx])
-  r_yr_proj <- project(r_yr, "EPSG:31983", method = "near")
+  r_yr_proj <- r_yr
   r_yr_forest <- classify(r_yr_proj, cbind(forest_class_id, 1), others = 0)
 
   # Get patches

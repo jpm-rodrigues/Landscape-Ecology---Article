@@ -5,7 +5,6 @@ library(patchwork)
 # 1. Extract and Classify Patch-Level Area (lsm_p_area)
 df_patch_area <- resultados |>
   filter(metric == "area", class == 1) |> 
-  left_join(layer_dates, by = "layer") |>
   select(date, id, area = value) |>
   mutate(
     Area_Class = case_when(

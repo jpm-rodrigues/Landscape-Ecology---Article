@@ -3,13 +3,14 @@ library(landscapemetrics)
 library(tidyverse)
 
 # 1. Listar e carregar a série histórica do MapBiomas (1985-2025)
-arquivos <- list.files("data/raw/5y_reclassify/", pattern = "\\.tif$", full.names = TRUE)
+# Os rasters já estão reclassificados E projetados (EPSG:31983, 30 m, mesma grade
+# para todos os anos) por class_reclassify.r; não reprojetar aqui.
+arquivos <- sort(list.files("data/raw/5y_reclassify_utm/", pattern = "\\.tif$", full.names = TRUE))
 rasters_serie <- rast(arquivos)
 
-# ATENÇÃO: O MapBiomas nativo usa WGS84 (graus). O landscapemetrics exige
-# sistema projetado (metros) para calcular área e distância corretamente.
-# Altere o EPSG para o fuso UTM da sua área de estudo (ex: 31983 = UTM 23S).
-rasters_proj <- project(rasters_serie, "EPSG:31983", method = "near")
+# O landscapemetrics exige sistema projetado (metros) para calcular área e distância.
+stopifnot(!is.lonlat(rasters_serie))
+rasters_proj <- rasters_serie
 
 # 2. Verificar o raster projetado (garante que está pronto para o pacote)
 check_landscape(rasters_proj)
@@ -44,27 +45,24 @@ layer_dates <- tibble(
 
 # 4. Calcular as métricas para todos os anos da série
 # calculate_lsm processa automaticamente todas as camadas do SpatRaster
-resultados <- calculate_lsm(
-                rasters_proj,  what = metricas_selecionadas, directions = 8) |>
-              left_join(layer_dates, by = "layer") |>
-  relocate(date)
+resultados <- calculate_lsm(rasters_proj,
+                            what = metricas_selecionadas,
+                            directions = 8)
 
 resultados <- resultados |>
   left_join(layer_dates, by = "layer") |>
   relocate(date)
 
-resultados <- resultados |>
-  relocate(date)
   
-write_csv(resultados, "data/raw/resultado_brutos.csv")
+# Nome distinto para não sobrescrever o resultado anterior (grade ~28,83 m)
+write_csv(resultados, "data/raw/resultado_brutos_utm30.csv")
 
 
 # 5. Organizar os dados para facilitar a definição dos tercis/cortes
 resultados_limpos <- resultados |>
   # O SpatRaster numera as camadas (1, 2, 3...). Ajuste o ano inicial conforme sua série.
-  left_join(layer_dates, by = "layer") |>
   select(date, class, id, metric, value) |>
   pivot_wider(names_from = metric, values_from = value) |>
   arrange(date, class)
 
-write_csv(resultados_limpos, "output/resultados_limpos.csv", col_names = FALSE, append = FALSE)
+write_csv(resultados_limpos, "output/resultados_limpos_utm30.csv", col_names = FALSE, append = FALSE)

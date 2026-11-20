@@ -7,8 +7,8 @@
 # 3. Disaggregates persistent forest loss vs regenerating forest loss
 #
 # Inputs:
-# - data/raw/5y_reclassify/reclass_mapbiomas_<year>.tif
-# - data/raw/forest_dynamics/loss_<year>.tif, gain_<year>.tif
+# - data/raw/5y_reclassify_utm/reclass_mapbiomas_<year>.tif
+# - data/raw/forest_dynamics_utm/loss_<year>.tif, gain_<year>.tif
 #   (and persistent_loss_<year>.tif, regenerating_loss_<year>.tif)
 #
 # Outputs:
@@ -30,8 +30,14 @@ library(shadowtext)
 # -----------------------------------------------------------------------------
 # 1. Configuration and Class Dictionary
 # -----------------------------------------------------------------------------
-# Factor to convert 30m MapBiomas pixels (30m x 30m = 900m²) directly to km²
-pixel_area_km2 <- 0.0009
+# The rasters are reclassified and projected (EPSG:31983, 30 m) by class_reclassify.r.
+# Areas per class use terra::expanse (true cell area) instead of count * 0.0009, so the
+# script stays correct if the grid changes (in lon/lat a "30 m" cell is ~845 m²).
+class_area_km2 <- function(r) {
+  # transform = FALSE: planar grid area, consistent with landscapemetrics and forest_dynamics.r
+  e <- expanse(r, unit = "km", byValue = TRUE, transform = FALSE)
+  stats::setNames(e$area, e$value)
+}
 
 # Load standard class names and palette if available, or define fallback
 if (file.exists("scripts/conf/useful_objects.r")) {
@@ -65,9 +71,9 @@ if (file.exists("scripts/conf/useful_objects.r")) {
 }
 
 # Directories
-dir_dynamics <- "data/raw/forest_dynamics"
-dir_reclass  <- "data/raw/5y_reclassify"
-dir_output   <- "output"
+dir_dynamics <- "data/raw/forest_dynamics_utm"
+dir_reclass  <- "data/raw/5y_reclassify_utm"
+dir_output   <- "output/utm"
 dir_rasters  <- file.path(dir_dynamics, "transitions")
 
 dir.create(dir_output, recursive = TRUE, showWarnings = FALSE)
@@ -140,7 +146,7 @@ for (i in 2:length(years)) {
       Class_ID        = as.integer(freq_loss$value),
       Class_Name      = id_names[as.character(freq_loss$value)],
       Pixel_Count     = freq_loss$count,
-      Area_km2        = round(freq_loss$count * pixel_area_km2, 4),
+      Area_km2        = round(class_area_km2(loss_dest_raster)[as.character(freq_loss$value)], 4),
       Percentage      = round((freq_loss$count / total_loss_px) * 100, 2)
     )
     df_loss_dest <- rbind(df_loss_dest, df_loss_period)
@@ -164,7 +170,7 @@ for (i in 2:length(years)) {
         Class_ID        = as.integer(freq_pers$value),
         Class_Name      = id_names[as.character(freq_pers$value)],
         Pixel_Count     = freq_pers$count,
-        Area_km2        = round(freq_pers$count * pixel_area_km2, 4),
+        Area_km2        = round(class_area_km2(pers_dest_raster)[as.character(freq_pers$value)], 4),
         Percentage      = round((freq_pers$count / tot_pers_px) * 100, 2)
       )
       df_persistent_loss_dest <- rbind(df_persistent_loss_dest, df_pers_period)
@@ -185,7 +191,7 @@ for (i in 2:length(years)) {
         Class_ID        = as.integer(freq_regen$value),
         Class_Name      = id_names[as.character(freq_regen$value)],
         Pixel_Count     = freq_regen$count,
-        Area_km2        = round(freq_regen$count * pixel_area_km2, 4),
+        Area_km2        = round(class_area_km2(regen_dest_raster)[as.character(freq_regen$value)], 4),
         Percentage      = round((freq_regen$count / tot_regen_px) * 100, 2)
       )
       df_regen_loss_dest <- rbind(df_regen_loss_dest, df_regen_period)
@@ -218,7 +224,7 @@ for (i in 2:length(years)) {
       Class_ID        = as.integer(freq_gain$value),
       Class_Name      = id_names[as.character(freq_gain$value)],
       Pixel_Count     = freq_gain$count,
-      Area_km2        = round(freq_gain$count * pixel_area_km2, 4),
+      Area_km2        = round(class_area_km2(gain_orig_raster)[as.character(freq_gain$value)], 4),
       Percentage      = round((freq_gain$count / total_gain_px) * 100, 2)
     )
     df_gain_orig <- rbind(df_gain_orig, df_gain_period)

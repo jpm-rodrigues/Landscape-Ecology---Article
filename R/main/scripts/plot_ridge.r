@@ -6,7 +6,6 @@ library(ggridges) # Required for the ridgeline density plots
 df_shape <- resultados |>
   # Filter only patch-level area and shape metrics for the forest class
   filter(metric %in% c("area", "shape"), class == 1) |> 
-  left_join(layer_dates, by = "layer") |>
   select(date, id, metric, value) |>
   # Pivot wider so each patch (id) has its area and shape on the same row
   pivot_wider(names_from = metric, values_from = value) |>

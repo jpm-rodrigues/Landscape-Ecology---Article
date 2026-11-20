@@ -40,6 +40,8 @@
 
     As análises de uso e cobertura do solo foram realizadas utilizando a métrica de proporção da paisagem (PLAND), que calcula a porcentagem de área que cada classe de uso e cobertura ocupa na paisagem, por meio da biblioteca _landscapemetrics_ @landscapemetrics, versão 2.2.1, em ambiente virtual R, versão 4.5.2.
 
+    Os rasters originais da Coleção 11 estão em coordenadas geográficas (WGS84), sistema no qual o pixel nominal de 30 m ocupa cerca de 845 m² na área de estudo, e não 900 m². Para que áreas e distâncias fossem calculadas em unidades métricas de forma consistente em todas as análises, cada raster foi reclassificado e, em seguida, reprojetado uma única vez para o sistema UTM SIRGAS 2000 zona 23S (EPSG:31983) pelo método do vizinho mais próximo, adequado a dados categóricos, sobre uma grade única de 30 m compartilhada por todos os anos. Todas as análises seguintes (métricas de paisagem, dinâmica florestal e transições) partem dessa mesma grade, de modo que as áreas calculadas em cada etapa são diretamente comparáveis. A reprojeção alterou em menos de 0,4% a área das classes principais em relação ao cálculo com área real de cada célula no raster original, e gerou células sem dado nas bordas da grade (0,8%), ignoradas no cálculo das métricas.
+
 
   === Reclassificação
     Para simplificar a análise em classes representativas de cada uso e cobertura, as classes presentes na área do estudo da Coleção 11 do MapBiomas foram reclassificadas. A @id-reassign apresenta as reclassificações realizadas.
@@ -62,17 +64,21 @@
   #event_gain <ganho>
   #event_loss <perda>
 
-  A cobertura florestal em 1995 foi definida como 100% floresta _estável_, devido à impossibilidade de aplicar a metodologia em anos anteriores, dado que é o primeiro ano disponível. Como não é possível afirmar que todos os fragmentos florestais consistem em floresta primária ou avançada, considerou-se _Floresta Persistente_ a cobertura florestal em todo ano subsequente a 1985, e adotou-se o termo _Floresta em Regeneração_ para remanescentes de floresta que resultam do _ganho_ florestal.
+  A cobertura florestal em 1985 foi definida como 100% floresta _persistente_, devido à impossibilidade de aplicar a metodologia em anos anteriores, dado que é o primeiro ano disponível, de modo que o primeiro intervalo analisado é 1985–1990. Como não é possível afirmar que todos os fragmentos florestais consistem em floresta primária ou avançada, considerou-se _Floresta Persistente_ a cobertura florestal em todo ano subsequente a 1985, e adotou-se o termo _Floresta em Regeneração_ para remanescentes de floresta que resultam do _ganho_ florestal.
 
   Além disso, para analisar o padrão de desmatamento florestal na região analisada, foi identificado se o desmatamento ocorreu em floresta persistente ou regenerativa, permitindo identificar a proporção dessas duas classes de cobertura florestal anualmente. Para tal cálculo, utilizou-se as seguintes fórmulas, também com o pacote _terra_:
 
   #persistent_loss <perda-persistente>
   #regenerating_loss <perda-regeneração>
 
+  Como a floresta persistente é definida como a floresta de 1985 que permanece até o ano analisado, a floresta em regeneração corresponde a toda a floresta restante, isto é, a resultante de ganhos em qualquer intervalo anterior. Por isso, a perda em floresta em regeneração foi calculada como a perda em pixels que não eram floresta persistente em $t_(n-1)$, de modo que perda persistente e perda em regeneração somam a perda total. As áreas foram calculadas sobre os rasters projetados, com células de 900 m², de modo que a área florestal da análise de dinâmica coincide com a das métricas de paisagem.
+
   Então em cada ponto da série foi analizada a proporção entre floresta _estável, perdida_ e _ganha_, a proporção de desmatamento florestal em floresta _persistente_ e em _regeneração_, e a proporção de floresta _persistente_ e _em regeneração_ na área total.
 
 == Análise da estrutura funcional das manchas florestais
-  Para a análise das manchas florestais, para cada classe de Uso e Cobertura do Solo foi analisada o número de fragmentos (NP), a área em hectares #[conferir se é isso mesmo] <citation-needed>(Area), a proporção da classse na paisagem (PLAND), a complexidade do formato de mancha, por meio do índice de forma (Shape Index), e a distância Euclidiana para o vizinho mais próximo (ENN). As métricas da paisagem foram analisadas utilizando o pacote _landscapemetrics_ @landscapemetrics, versão 2.2.1, em ambiente virtual R, versão 4.5.2.
+  Para a análise das manchas, em cada classe de Uso e Cobertura do Solo foram calculados o número de manchas (NP), a área da mancha (AREA, em hectares) e a área média (AREA_MN), a proporção da classe na paisagem (PLAND), a porcentagem de área-núcleo (CPLAND), a complexidade do formato da mancha por meio do índice de forma (SHAPE), e a distância euclidiana ao vizinho mais próximo (ENN). A agregação das classes foi caracterizada pelo índice de agregação (AI), pelo índice de aglutinação (CLUMPY) e pela contiguidade média (CONTIG_MN); em escala de paisagem foram calculados NP e AI. As métricas foram calculadas com o pacote _landscapemetrics_ @landscapemetrics, versão 2.2.1, em ambiente R, versão 4.5.2, definindo manchas pela regra de oito vizinhos (_queen's case_, `directions = 8`).
+
+    #nota([Incluir referências de AI (He et al., 2000), CLUMPY (Eidenshink, 1992; McGarigal et al., 2023, FRAGSTATS) e SHAPE (Patton, 1975) no `refs.bib`.]) <citation-needed>
 
   Essas métricas de paisagem permitem inferir a mudança espaço temporal da paisagem florestal no contexto de ecologia da paisagem. Ao analisar a quantidade e área de fragmentos ao longo do tempo, podemos inferir possíveis mudanças na riqueza, fragmentação e capacidade de suporte dos fragmentos de abrigar espécies @lausch2015.
 
@@ -80,7 +86,9 @@
 
 
   === Shape Index
-  O índice de forma da mancha (shape index) é calculada como a razão entre o perímetro da mancha e o mínimo perímetro possível para uma mancha de mesma área, mas formato diferente #nota("como um quadrado ou um círculo, necessário ver qual é utilizado pelo R"). Como ambos são medidos em unidades de área, o shape index é uma medida de forma relativa, adimensional, e permite inferir a complexidade do formato da mancha e o efeito de borda que ocorre sobre o fragmento.
+  O índice de forma da mancha (_shape index_) é calculado pelo _landscapemetrics_ como $"SHAPE" = 0,25 dot p slash sqrt(a)$, em que $p$ é o perímetro (m) e $a$ é a área (m²) da mancha, isto é, a razão entre o perímetro observado e o perímetro de um quadrado de mesma área. É, portanto, uma medida adimensional de complexidade de formato, igual a 1 para um quadrado e crescente sem limite à medida que o formato se torna mais irregular, e permite inferir o potencial de efeito de borda sobre o fragmento.
+
+    Como o raster tem resolução de 30 m, a menor mancha possível corresponde a um pixel (0,09 ha) e a menor ENN possível é a distância entre pixels separados por um pixel vazio (60 m). Por isso, as distribuições de ENN assumem poucos valores discretos, e foram preferidas médias e proporções de manchas abaixo de um limiar (≤ 100 m e ≤ 200 m) às medianas.
 
 
 
