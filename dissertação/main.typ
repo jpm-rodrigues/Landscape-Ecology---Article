@@ -28,7 +28,7 @@
   (
     name: "João Pedro Machado Rodrigues",
     affiliation: "a",
-    email: "joaopedromachadorodrigues@gmail.com",
+    email: "jpmachado.r@gmail.com",
     is-corresponding: true,
   ),
   (
@@ -77,6 +77,9 @@
     #v(0.8em)
     *Afiliações:* \
     #render-affiliations(affiliations)
+
+    *Autor correspondente:* \
+   jpmachado-r\@ufmg.br
   ],
   [
     #heading(outlined: false, numbering: none)[Resumo]
