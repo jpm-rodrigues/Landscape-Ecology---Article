@@ -55,3 +55,10 @@ R/main/forest_dinamics.png
 R/main/.RData
 R/main/.Rhistory
 .Rproj.user
+
+
+*.tif
+.RData
+.Rhistory
+dissertação/chapters/images/results/output.png
+.RdataTmp
