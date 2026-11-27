@@ -64,7 +64,7 @@
   ]
 }
 
-#let article(
+#let old_article(
   title: [],
   authors: (),
   body,
