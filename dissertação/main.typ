@@ -28,7 +28,7 @@
   (
     name: "João Pedro Machado Rodrigues",
     affiliation: "a",
-    email: "jpmachado.r@gmail.com",
+    email: "jpmachado-r@ufmg.br",
     is-corresponding: true,
   ),
   (
@@ -49,7 +49,19 @@
 )
 
 #let resumo = [
-  A conversão de vegetação nativa em pastagens, silvicultura e agricultura é o principal vetor de perda e fragmentação de habitats na paisagem do Território Quilombola de Pontinha (Paraopeba e Caetanópolis, MG). Este trabalho caracterizou a mudança de uso e cobertura do solo e a reorganização estrutural dos remanescentes florestais em nove datas entre 1985 e 2025, com base na Coleção 11 do MapBiomas (30 m), seguindo a proposição de que a estabilidade aparente da cobertura florestal pode ocultar reorganização estrutural. A área florestal declinou de 22,75% (33.698 ha) para 13,68% (20.252 ha) da paisagem (148.092 ha), com a maior parte da queda concentrada no intervalo 1985–1995. A silvicultura cresceu cerca de 16 vezes (de 806 para 12.821 ha) e a agricultura expandiu mais de 25 vezes (de 177 para 4.532 ha). A soma de formações florestal e savânica manteve-se entre 19,0% e 20,8% da paisagem de 1995 a 2025, mas as manchas acima de 400 ha passaram de 12 para 4 e a sua participação na área florestal caiu de 43,6% para 11,1%, enquanto a agregação florestal diminuiu continuamente (AI de 87,7% para 83,2%). A floresta persistente, presente desde 1985, reduziu-se de 92,9% para 58,7% da cobertura florestal, e a floresta em regeneração passou a responder por 41,3% (84 km²). No último intervalo (2020–2025), a taxa de perda sobre a área disponível foi quatro vezes maior na floresta em regeneração (11,0%) do que na persistente (2,7%). Os resultados constituem a linha de base estrutural para a modelagem da conectividade funcional para os polinizadores do pequi (_Caryocar brasiliense_) e para a discussão de políticas públicas incidentes sobre o território, incluindo a regularização fundiária em curso no INCRA há mais de 20 anos e os instrumentos de proteção do pequizeiro e das comunidades tradicionais.
+  *Contexto:* A conversão de vegetação nativa em pastagens, silvicultura e agricultura pressiona remanescentes no Cerrado. A estabilidade aparente da cobertura vegetal pode ocultar intensa reorganização estrutural e rejuvenescimento florestal, com consequências diretas para a biodiversidade e recursos associados a modos de vida tradicionais, como o pequi (_Caryocar brasiliense_). \
+  *Objetivos:* Caracterizou-se a mudança de uso e cobertura do solo e a dinâmica estrutural dos remanescentes florestais na paisagem do Território Quilombola de Pontinha (MG) entre 1985 e 2025, distinguindo floresta persistente de floresta em regeneração e avaliando a perda de habitat funcional para polinizadores do pequi. \
+  *Métodos:* Com base na Coleção 11 do MapBiomas (30 m) em intervalos quinquenais (1985–2025; 148.092 ha), quantificaram-se a composição, transições de cobertura, taxas de perda em floresta persistente versus regenerada e métricas espaciais das manchas florestais (área, número, forma, agregação e isolamento por classes de tamanho). \
+  *Resultados:* A área florestal declinou de 22,8% (33.698 ha) para 13,7% (20.252 ha), estabilizando-se após 1995. A soma de formações florestal e savânica manteve-se entre 19,0% e 20,8% da paisagem. Contudo, as manchas > 400 ha caíram de 12 para 4 (de 43,6% para 11,1% da área florestal), com aumento do número de manchas pequenas (< 10 ha) e redução contínua da agregação florestal (AI de 87,7% para 83,2%). A floresta persistente presente desde 1985 encolheu para 58,7% da cobertura florestal, enquanto a floresta em regeneração atingiu 41,3% (84 km²). No intervalo 2020–2025, a taxa de perda sobre a área disponível foi quatro vezes maior na floresta regenerada (11,0%) do que na persistente (2,7%). \
+  *Conclusões:* A estabilidade aparente da cobertura nativa encobre profundo rejuvenescimento e fragmentação estrutural, transferindo a cobertura para manchas menores, mais isoladas e efêmeras. Essa reorganização compromete a rede de habitat requerida por polinizadores de grande área de vida (morcegos nectarívoros), evidenciando a insuficiência de políticas públicas focadas apenas na proteção individual de árvores em detrimento da configuração da paisagem.
+]
+
+#let abstract-en = [
+  *Context:* Native vegetation conversion to pasture, silviculture, and agriculture drives habitat loss and fragmentation in the Cerrado. Apparent stability in total forest cover may conceal profound structural reorganization and forest rejuvenation, directly affecting biodiversity and cultural resources such as pequi (_Caryocar brasiliense_). \
+  *Objectives:* We characterized land-use and land-cover change and structural reorganization of forest remnants in the Pontinha Quilombola Territory landscape (Minas Gerais, Brazil) across nine dates between 1985 and 2025, distinguishing persistent from regenerating forest to evaluate functional habitat loss for pequi pollinators. \
+  *Methods:* Using MapBiomas Collection 11 (30 m) across five-year intervals (1985–2025; 148,092 ha), we quantified landscape composition, transition matrices, loss rates stratified by persistence history, and patch-level structural metrics (number, area, shape, aggregation, and isolation across patch-size classes). \
+  *Results:* Forest cover declined from 22.8% (33,698 ha) to 13.7% (20,252 ha), stabilizing after 1995. Total arboreal native vegetation (forest plus savanna) remained between 19.0% and 20.8% of the landscape. However, large patches (> 400 ha) decreased from 12 to 4, dropping from 43.6% to 11.1% of total forest area, while small patches (< 10 ha) proliferated and aggregation continuously eroded (AI from 87.7% to 83.2%). Persistent forest since 1985 shrank to 58.7% of forest cover, while regenerating forest reached 41.3% (84 km²). In 2020–2025, the loss rate per available area was fourfold higher in regenerating (11.0%) than in persistent forest (2.7%). \
+  *Conclusions:* Apparent cover stability masks extensive forest rejuvenation and structural disintegration into smaller, more isolated, and ephemeral patches. This turnover jeopardizes the habitat network needed by wide-ranging pollinators (nectarivorous bats), demonstrating that legal frameworks protecting isolated individual trees are inadequate without safeguarding landscape spatial configuration.
 ]
 
 #set heading(numbering: "1.1.")
@@ -69,28 +81,40 @@
   gutter: 1.5em,
   [
     *Palavras-chave:* \
-    Ecologia da paisagem \
-    Fragmentação Florestal \
-    Território Quilombola \
-    _Caryocar brasiliense_ \
+    Rejuvenescimento florestal; \
+    Polinização por morcegos; \
+    Territórios tradicionais; \
+    Cerrado; \
+    Conectividade da paisagem; \
+    _Caryocar brasiliense_
+
+    #v(0.8em)
+    *Keywords:* \
+    Forest rejuvenation; \
+    Bat pollination; \
+    Traditional territories; \
+    Cerrado; \
+    Landscape connectivity
 
     #v(0.8em)
     *Afiliações:* \
     #render-affiliations(affiliations)
 
+    #v(0.8em)
     *Autor correspondente:* \
-   jpmachado-r\@ufmg.br
+    jpmachado-r\@ufmg.br
   ],
   [
     #heading(outlined: false, numbering: none)[Resumo]
     #resumo
+
+    #v(0.8em)
+    #heading(outlined: false, numbering: none)[Abstract]
+    #abstract-en
   ]
 )
 
 #v(0.5em)
-// #line(length: 100%, stroke: 0.3pt)
-
-// #outline(depth: 2)
 #pagebreak()
 
 // Hide anything tagged with <skip>
@@ -110,7 +134,7 @@
 = Referências Bibliográficas
 #bibliography(
   ("refs.bib"),
-  style: "apa",
+  style: "springer-basic-author-date",
   title: none,
   full: false
 )

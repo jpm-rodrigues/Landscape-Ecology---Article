@@ -24,6 +24,8 @@
 
   figure(
     caption: caption,
+    kind: table,
+    supplement: [Tabela],
     {
       set text(size: 8pt)
       set par(justify: false, )
