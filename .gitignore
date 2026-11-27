@@ -63,3 +63,7 @@ R/main/.Rhistory
 dissertação/chapters/images/results/output.png
 .RdataTmp/
 .RdataTmp
+*.tif
+.RData
+.Rhistory
+dissertação/chapters/images/results/output.png
