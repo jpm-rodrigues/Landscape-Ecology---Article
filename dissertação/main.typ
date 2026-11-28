@@ -100,8 +100,12 @@ Ao Território Quilombola de Pontinha pelo acolhimento e partilha de saberes. À
 #heading(numbering: none)[Declarações]
 - *Financiamento:* O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) - Código de Financiamento 001.
 - *Conflito de interesses:* Os autores declaram não haver conflitos de interesse.
-- *Disponibilidade de dados e código:* Os dados de uso e cobertura do solo são públicos e foram obtidos da Coleção 11 do MapBiomas (https://mapbiomas.org/). Os scripts computacionais em linguagem R utilizados para o processamento das métricas e das transições florestais estão documentados e disponíveis aos revisores mediante solicitação.
-- *Contribuição dos autores:* J.P.M.R.: conceituação, curadoria de dados, análise formal, metodologia, visualização, redação do rascunho original. M.A.D. e S.C.R.: conceituação, supervisão, validação, revisão e edição.
+- *Disponibilidade de dados e código:* Os dados de uso e cobertura do solo são públicos e foram obtidos da Coleção 11 do MapBiomas (https://mapbiomas.org/). Os scripts computacionais em linguagem R utilizados para o processamento das métricas e das transições florestais estão  disponíveis no repositório de link (https://github.com/jpm-rodrigues/Landscape-Ecology---Article).
+- *Contribuição dos autores:* J.P.M.R.: conceituação, curadoria de dados, análise formal, metodologia, visualização, redação do rascunho original. M.A.D. e S.C.R.: conceituação, supervisão, revisão e edição.
+
+
+
+
 
 #bibliography(
   ("refs.bib"),
