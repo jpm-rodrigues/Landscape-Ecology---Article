@@ -17,3 +17,15 @@
 // 3. Estratificação da perda florestal por histórico de persistência
 #let persistent_loss = $ "Perda persistente"_n = "Perda"_n dot "Persistente"_(n-1) $
 #let regenerating_loss = $ "Perda em regeneração"_n = "Perda"_n dot (1 - "Persistente"_(n-1)) $
+
+
+#let idade_povoamento = $ A_n = (A_(n-1) + 1) dot C_n $
+
+#let idade_corte = $ A_("loss", n) = A_(n-1) dot "Loss"_n $
+
+#let perda_efemera = $ "Loss"_(<= 5" yr", n) = cases(
+  1 & "if " 1 <= A_("loss", n) <= 5,
+  0 & "otherwise"
+) $
+
+#let taxa_relativa = $ R_(k, n) = frac("Area"("Loss"_(k, n)), "Area"("Stock"_(k, n-1))) times 100 $

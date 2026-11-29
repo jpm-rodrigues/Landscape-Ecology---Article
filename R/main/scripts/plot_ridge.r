@@ -48,9 +48,9 @@ p_shape_dist <- ggplot(df_shape, aes(x = shape, y = date)) +
             hjust = 1.1, vjust = -0.2, size = 2.5, lineheight = 0.8) +
   # Create columns for each area class with independent x-axes
   facet_wrap(~Area_Class, nrow = 1, scales = "free_x") +
-  labs(title = "Distribuição temporal do valor do Shape Index",
-       subtitle = "para as manchas em diferentes classes de tamanho",
-         x = "Shape Index (adm.)", y = "Ano") +
+  labs(title = "Temporal Distribution of Shape Index Values",
+       subtitle = "for patches across different size classes",
+       x = "Shape Index (dimensionless)", y = "Year") +
   theme_classic() +
   theme(
     strip.background = element_blank(),

@@ -3,7 +3,7 @@ library(ggplot2)
 library(tidyverse)
 library(shadowtext)
 
-# Pegando so o que eu preciso e pivotando
+# Selecting only what is needed and pivoting
 pland_analysis <- resultados |>
   select(date, class, metric, value) |>
   pivot_wider(names_from = metric, values_from = value) |>
@@ -11,9 +11,9 @@ pland_analysis <- resultados |>
   mutate(class_name = id_names[as.character(class)]) |>
   arrange(date, class) |>
   relocate(class_name, .after = class)
-  
 
-# 2. Criar o gráfico de barras
+
+# 2. Create the bar plot
 # install.packages("shadowtext")
 library(shadowtext)
 
@@ -32,11 +32,11 @@ ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels = na
     labels = id_names
   ) +
   labs(
-    title = "Evolução das Classes ao longo dos Anos",
-    subtitle = "Valores internos expressos em %",
-    x = "Ano",
-    y = "Proporção da Paisagem (%)",
-    fill = "Classe"
+    title = "Evolution of Classes over the Years",
+    subtitle = "Inside-bar values expressed in %",
+    x = "Year",
+    y = "Landscape Proportion (%)",
+    fill = "Class"
   ) +
   theme_classic() +
   theme(
@@ -66,11 +66,11 @@ p <- ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels
     labels = id_names
   ) +
   labs(
-    title = "Evolução das Classes ao longo dos Anos",
-    subtitle = "Valores internos expressos em %",
-    x = "Ano",
-    y = "Proporção da Paisagem (%)",
-    fill = "Classe"
+    title = "Evolution of Classes over the Years",
+    subtitle = "Inside-bar values expressed in %",
+    x = "Year",
+    y = "Landscape Proportion (%)",
+    fill = "Class"
   ) +
   theme_classic() +
   theme(
@@ -80,4 +80,3 @@ p <- ggplot(pland_analysis, aes(x = date, y = pland, fill = factor(class, levels
 plot(p)
 
 ggsave("output/LULC_analysis.png", width = 8, height = 4.5, units = "in", dpi = 300)
-# 

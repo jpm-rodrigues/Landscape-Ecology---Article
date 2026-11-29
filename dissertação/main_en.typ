@@ -1,15 +1,15 @@
 #import "@preview/stellar-springer-nature:0.1.0": article, bmhead
 #import "confs/utils.typ": *
 #import "etc/tables.typ": *
-#import "etc/formulas.typ": *
+#import "etc/formulas_en.typ": *
 #show figure.where(kind: table): set figure.caption(position: top)
-#let doc-title = [Apparent stability and structural reorganization: land-use and land-cover change and forest remnant dynamics in the Pontinha Quilombola Territory landscape]
+#let doc-title = [The patterns of land use change in Maroon community of Pontinha, Brazil]
 
 #set text(lang: "en")
 #show "Caryocar brasiliense": set text(style: "italic")
 #show: article.with(
   title: doc-title,
-  short-title: [Apparent stability and structural reorganization of the Pontinha landscape],
+  short-title: [The patterns of land use change in Maroon community of Pontinha, Brazil],
   authors: (
     (
       name: "João Pedro Machado Rodrigues",
@@ -93,11 +93,21 @@ We thank the Pontinha Quilombola Territory for welcoming us and sharing their tr
 - *Funding:* This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) - Finance Code 001.
 - *Conflict of interest:* The authors declare no conflicts of interest.
 - *Data and code availability:* Land-use and land-cover data are publicly available and were obtained from MapBiomas Collection 11 (https://mapbiomas.org/). The R computational scripts used to process landscape metrics and forest transitions are available in the repository at (https://github.com/jpm-rodrigues/Landscape-Ecology---Article).
-- *Author contributions:* J.P.M.R.: conceptualization, data curation, formal analysis, methodology, visualization, writing – original draft. M.A.D. and S.C.R.: conceptualization, supervision, writing – review and editing.
+- *Author contributions:* J.P.M.R.: conceptualization, data curation, formal analysis, methodology, visualization, writing – original draft. M.A.D. and S.C.R.: conceptualization, supervision, review and editing.
 
 
-
-
+// Better bibtex bibliography error fix
+#show bibliography: it => {
+  show regex("\\\\emph\\{([^}]+)\\}"): m => emph(m.text.slice(6, -1))
+  it
+}
+// Better biblatex bibliography error fix
+#show bibliography: it => {
+  show regex("\\\\mkbibemph\\{([^}]+)\\}"): m => emph(m.text.slice(11, -1))
+  show regex("\\\\mkbibbold\\{([^}]+)\\}"): m => strong(m.text.slice(11, -1))
+  show regex("\\\\emph\\{([^}]+)\\}"): m => emph(m.text.slice(6, -1))
+  it
+}
 
 #bibliography(
   ("refs.bib"),

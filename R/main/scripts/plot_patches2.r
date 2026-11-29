@@ -41,15 +41,13 @@ cores_classes <- c(
 
 # 4. Build the Individual Plots
 # Plot A: Total Patches
-# 4. Build the Individual Plots
-# Plot A: Total Patches
 p_a <- ggplot(df_np, aes(x = date, y = np, fill = Area_Class)) +
   geom_col() +
-  # Conditionally display labels only for the two largest classes
+  # Conditionally display labels only for the two smallest classes
   geom_text(aes(label = ifelse(Area_Class %in% c("10–60 ha", "< 10 ha"), np, "")), 
             position = position_stack(vjust = 0.5), color = "white", size = 3) +
   scale_fill_manual(values = cores_classes) +
-  labs(title = "a", x = "Ano", y = "Total de manchas (np)\n por Classe de Área") +
+  labs(title = "a", x = "Year", y = "Total Patches (np)\n by Area Class") +
   theme_classic() +
   theme(legend.position = "none")
 
@@ -59,7 +57,7 @@ p_b <- ggplot(df_np, aes(x = date, y = np, fill = Area_Class)) +
   geom_text(aes(label = np), position = position_stack(vjust = 0.5), color = "white", size = 3) +
   scale_fill_manual(values = cores_classes) +
   coord_cartesian(ylim = c(0, 100)) + 
-  labs(title = "b", x = "Ano", y = " ") +
+  labs(title = "b", x = "Year", y = " ") +
   theme_classic() +
   theme(legend.position = "none")
 
@@ -68,7 +66,7 @@ p_c <- ggplot(df_prop, aes(x = date, y = proportion, fill = Area_Class)) +
   geom_col() +
   geom_text(aes(label = paste0(round(proportion, 1), "%")), position = position_stack(vjust = 0.5), color = "white", size = 3) +
   scale_fill_manual(values = cores_classes) +
-  labs(title = "c", x = "Ano", y = "Proporção da área de floresta (%)", fill = "Classe de Área") +
+  labs(title = "c", x = "Year", y = "Forest Area Proportion (%)", fill = "Area Class") +
   theme_classic() +
   theme(legend.position = "bottom") + 
   # Use guides() to reverse the legend display without changing the plot stacking order
@@ -85,4 +83,3 @@ final_plot <- p_a + p_b + p_c + plot_layout(design = design)
 # Display the combined plot
 final_plot
 ggsave("patches.png", width = 16, height = 10, dpi = 300, scale = 0.8)
-

@@ -19,13 +19,14 @@
 # - output/forest_gain_origins.csv
 # - output/forest_transitions_analysis.png
 # =============================================================================
-
+library(shadowtext)
 library(terra)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(patchwork)
-library(shadowtext)
+library(ggrepel)
+
 
 # -----------------------------------------------------------------------------
 # 1. Configuration and Class Dictionary
@@ -40,36 +41,36 @@ class_area_km2 <- function(r) {
 }
 
 
-# # Load standard class names and palette if available, or define fallback
-# if (file.exists("scripts/conf/useful_objects.r")) {
-#   source("scripts/conf/useful_objects.r")
-# } else {
-#   id_names <- c(
-#     "1"  = "Formação florestal",
-#     "2"  = "Formação savânica",
-#     "3"  = "Formação campestre",
-#     "4"  = "Silvicultura",
-#     "5"  = "Pastagem",
-# #    "6"  = "Lavoura (perene)",
-#     "7"  = "Agricultura",
-#     "8"  = "Área urbanizada",
-#     "9"  = "Mineração",
-#     "10" = "Água"
-#   )
-# 
-#   id_colors <- c(
-#     "1"  = "#1f8d49",
-#     "2"  = "#7dc975",
-#     "3"  = "#d6bc74",
-#     "4"  = "#7a5900",
-#     "5"  = "#edde8e",
-#     #"6"  = "#d082de",
-#     "7"  = "#C27BA0",
-#     "8"  = "#d4271e",
-#     "9"  = "#9c0027",
-#     "10" = "#2532e4"
-#   )
-# }
+# Load standard class names and palette if available, or define fallback
+if (file.exists("scripts/conf/useful_objects.r")) {
+  source("scripts/conf/useful_objects.r")
+} else {
+  id_names <- c(
+    "1"  = "Arboreal vegetation",
+    # "2"  = "Savanna formation",
+    "3"  = "Herbaceous vegetation",
+    "4"  = "Silviculture",
+    "5"  = "Pasture",
+    #    "6"  = "Perennial crop",
+    "7"  = "Agriculture",
+    "8"  = "Urbanized area",
+    "9"  = "Mining",
+    "10" = "Water"
+  )
+  
+  id_colors <- c(
+    "1"  = "#1f8d49",
+    # "2"  = "#7dc975",
+    "3"  = "#7dc975",
+    "4"  = "#7a5900",
+    "5"  = "#edde8e",
+    #"6"  = "#d082de",
+    "7"  = "#C27BA0",
+    "8"  = "#d4271e",
+    "9"  = "#9c0027",
+    "10" = "#2532e4"
+  )
+}
 
 # Directories
 dir_dynamics <- "data/raw/forest_dynamics_utm"
@@ -94,37 +95,37 @@ for (i in 2:length(years)) {
   y_prev <- years[i - 1]
   y_curr <- years[i]
   period_label <- paste0(y_prev, "-", y_curr)
-
+  
   message(sprintf("Processing transitions for epoch: %s ...", period_label))
-
+  
   # --- 2.1 Load LULC reclassified rasters ---
   reclass_prev_file <- file.path(dir_reclass, paste0("reclass_mapbiomas_", y_prev, ".tif"))
   reclass_curr_file <- file.path(dir_reclass, paste0("reclass_mapbiomas_", y_curr, ".tif"))
-
+  
   if (!file.exists(reclass_prev_file) || !file.exists(reclass_curr_file)) {
     warning(sprintf("Reclassified LULC rasters missing for %s. Skipping.", period_label))
     next
   }
-
+  
   rec_prev <- rast(reclass_prev_file)
   rec_curr <- rast(reclass_curr_file)
-
+  
   # --- 2.2 Load Forest Dynamics rasters ---
   loss_file  <- file.path(dir_dynamics, paste0("loss_", y_curr, ".tif"))
   gain_file  <- file.path(dir_dynamics, paste0("gain_", y_curr, ".tif"))
-
+  
   if (!file.exists(loss_file) || !file.exists(gain_file)) {
     warning(sprintf("Forest dynamics rasters missing for %d. Skipping.", y_curr))
     next
   }
-
+  
   loss_r <- rast(loss_file)
   gain_r <- rast(gain_file)
-
+  
   # --- 2.3 Deforestation Destination: What class did lost forest turn into? ---
   # Pixels deforested between y_prev and y_curr are queried against the LULC map at y_curr
   loss_dest_raster <- mask(rec_curr, loss_r, maskvalues = 0)
-
+  
   # Export transition raster
   loss_raster_out <- file.path(dir_rasters, paste0("loss_dest_class_", y_curr, ".tif"))
   writeRaster(
@@ -134,7 +135,7 @@ for (i in 2:length(years)) {
     datatype = "INT1U",
     overwrite = TRUE
   )
-
+  
   # Tabular extraction
   freq_loss <- freq(loss_dest_raster)
   if (nrow(freq_loss) > 0) {
@@ -152,11 +153,11 @@ for (i in 2:length(years)) {
     )
     df_loss_dest <- rbind(df_loss_dest, df_loss_period)
   }
-
+  
   # --- 2.4 Breakdown: Persistent Loss vs Regenerating Loss Destination ---
   pers_loss_file  <- file.path(dir_dynamics, paste0("persistent_loss_", y_curr, ".tif"))
   regen_loss_file <- file.path(dir_dynamics, paste0("regenerating_loss_", y_curr, ".tif"))
-
+  
   if (file.exists(pers_loss_file)) {
     pers_r <- rast(pers_loss_file)
     pers_dest_raster <- mask(rec_curr, pers_r, maskvalues = 0)
@@ -177,7 +178,7 @@ for (i in 2:length(years)) {
       df_persistent_loss_dest <- rbind(df_persistent_loss_dest, df_pers_period)
     }
   }
-
+  
   if (file.exists(regen_loss_file)) {
     regen_r <- rast(regen_loss_file)
     regen_dest_raster <- mask(rec_curr, regen_r, maskvalues = 0)
@@ -198,11 +199,11 @@ for (i in 2:length(years)) {
       df_regen_loss_dest <- rbind(df_regen_loss_dest, df_regen_period)
     }
   }
-
+  
   # --- 2.5 Reforestation Origin: Which classes were converted to forest? ---
   # Pixels that gained forest between y_prev and y_curr are queried against LULC at y_prev
   gain_orig_raster <- mask(rec_prev, gain_r, maskvalues = 0)
-
+  
   # Export transition raster
   gain_raster_out <- file.path(dir_rasters, paste0("gain_orig_class_", y_curr, ".tif"))
   writeRaster(
@@ -212,7 +213,7 @@ for (i in 2:length(years)) {
     datatype = "INT1U",
     overwrite = TRUE
   )
-
+  
   # Tabular extraction
   freq_gain <- freq(gain_orig_raster)
   if (nrow(freq_gain) > 0) {
@@ -248,49 +249,158 @@ write.csv(df_gain_orig, file.path(dir_output, "forest_gain_origins.csv"), row.na
 
 message("CSV tables exported to 'output/' successfully.")
 
+
 # -----------------------------------------------------------------------------
-# 4. Generate Visualizations (ggplot2 + patchwork)
+# 4. Visualization
 # -----------------------------------------------------------------------------
+legend_ids <- setdiff(names(id_names), "1")
+
+# Precompute stacked bar midpoints and split inside vs. callout labels
+prep_plot_labels <- function(df, id_levels, inside_frac = 0.055, min_pct = 1) {
+  max_y <- max(tapply(df$Area_km2, df$End_Year, sum))
+  df %>%
+    arrange(End_Year, desc(factor(Class_ID, levels = id_levels))) %>%
+    group_by(End_Year) %>%
+    mutate(
+      ymax = cumsum(Area_km2),
+      ymin = ymax - Area_km2,
+      ymid = (ymin + ymax) / 2,
+      pct_txt = as.character(round(Percentage, 2)),
+      label_inside = ifelse(
+        Area_km2 >= inside_frac * max_y & Percentage >= min_pct,
+        pct_txt,
+        NA_character_
+      ),
+      label_outside = ifelse(
+        Area_km2 < inside_frac * max_y & Percentage >= min_pct,
+        pct_txt,
+        NA_character_
+      )
+    ) %>%
+    ungroup()
+}
+
+df_loss_plot <- prep_plot_labels(df_loss_dest, names(id_names))
+df_gain_plot <- prep_plot_labels(df_gain_orig, names(id_names))
+
 # 4.1 Lost Forest Destination Plot
-p_loss <- ggplot(df_loss_dest, aes(x = factor(End_Year), y = Area_km2, fill = factor(Class_ID, levels = names(id_names)))) +
-  geom_col(position = "stack") +
+p_loss <- ggplot(
+  df_loss_plot,
+  aes(x = factor(End_Year), y = Area_km2, fill = factor(Class_ID, levels = names(id_names)))
+) +
+  geom_col(position = "stack", width = 0.6) +
   geom_shadowtext(
-    aes(label = ifelse(Percentage >= 4, paste0(round(Percentage, 0), "%"), "")),
-    position = position_stack(vjust = 0.5),
+    aes(y = ymid, label = label_inside),
     color = "white",
     bg.color = "black",
     bg.r = 0.1,
-    size = 2.8
+    size = 3,
+    show.legend = FALSE,
+    na.rm = TRUE
   ) +
-  scale_fill_manual(values = id_colors, labels = id_names, drop = FALSE) +
+  geom_text_repel(
+    aes(
+      y = ymid,
+      label = label_outside,
+      color = factor(Class_ID, levels = names(id_names))
+    ),
+    nudge_x = 0.35,
+    direction = "y",
+    hjust = 0,
+    min.segment.length = 0,
+    segment.color = "grey50",
+    segment.size = 0.3,
+    box.padding = 0.15,
+    point.padding = 0.02,
+    force = 2,
+    max.overlaps = Inf,
+    fontface = "bold",
+    bg.color = "white",
+    bg.r = 0.15,
+    size = 3,
+    seed = 42,
+    show.legend = FALSE,
+    na.rm = TRUE
+  ) +
+  scale_x_discrete(expand = expansion(add = c(0.5, 0.95))) +
+  scale_y_continuous(expand = expansion(mult = c(0.02, 0.1))) +
+  scale_fill_manual(
+    values = id_colors,
+    breaks = legend_ids,
+    labels = id_names[legend_ids],
+    drop = FALSE
+  ) +
+  scale_color_manual(
+    values = id_colors,
+    guide = "none"
+  ) +
   labs(
-    title = "Destino da Floresta Desmatada (Perda)",
-    subtitle = "Classes para as quais a floresta foi convertida (Valores internos em % da perda do período)",
-    x = "Ano",
-    y = expression("Área desmatada (km"^2*")"),
-    fill = "Classe de Cobertura"
+    title = "Destination of Lost Forest (Loss)",
+    subtitle = "Land cover classes into which forest was converted (Values in % of period loss)",
+    x = "Year",
+    y = expression("Deforested area (km"^2*")"),
+    fill = "Land Cover Class"
   ) +
   theme_classic() +
   theme(legend.position = "bottom")
 
 # 4.2 Reforestation Origin Plot
-p_gain <- ggplot(df_gain_orig, aes(x = factor(End_Year), y = Area_km2, fill = factor(Class_ID, levels = names(id_names)))) +
-  geom_col(position = "stack") +
+p_gain <- ggplot(
+  df_gain_plot,
+  aes(x = factor(End_Year), y = Area_km2, fill = factor(Class_ID, levels = names(id_names)))
+) +
+  geom_col(position = "stack", width = 0.6) +
   geom_shadowtext(
-    aes(label = ifelse(Percentage >= 4, paste0(round(Percentage, 0), "%"), "")),
-    position = position_stack(vjust = 0.5),
+    aes(y = ymid, label = label_inside),
     color = "white",
     bg.color = "black",
     bg.r = 0.1,
-    size = 2.8
+    size = 3,
+    show.legend = FALSE,
+    na.rm = TRUE
   ) +
-  scale_fill_manual(values = id_colors, labels = id_names, drop = FALSE) +
+  geom_text_repel(
+    aes(
+      y = ymid,
+      label = label_outside,
+      color = factor(Class_ID, levels = names(id_names))
+    ),
+    nudge_x = 0.35,
+    direction = "y",
+    hjust = 0,
+    min.segment.length = 0,
+    segment.color = "grey50",
+    segment.size = 0.3,
+    box.padding = 0.15,
+    point.padding = 0.02,
+    force = 2,
+    max.overlaps = Inf,
+    fontface = "bold",
+    bg.color = "white",
+    bg.r = 0.15,
+    size = 3,
+    seed = 42,
+    show.legend = FALSE,
+    na.rm = TRUE
+  ) +
+  scale_x_discrete(expand = expansion(add = c(0.5, 0.95))) +
+  scale_y_continuous(expand = expansion(mult = c(0.02, 0.1))) +
+  scale_fill_manual(
+    values = id_colors,
+    breaks = legend_ids,
+    labels = id_names[legend_ids],
+    drop = FALSE
+  ) +
+  scale_color_manual(
+    values = id_colors,
+    guide = "none"
+  ) +
   labs(
-    title = "Origem das Áreas Reforestadas / Regeneradas (Ganho)",
-    subtitle = "Classes de uso da terra anteriores que deram origem à floresta (Valores internos em % do ganho)",
-    x = "Ano final do período",
-    y = expression("Área regenerada (km"^2*")"),
-    fill = "Classe de Cobertura"
+    title = "Origin of Reforested / Regenerated Areas (Gain)",
+    subtitle = "Previous land use classes that transitioned into forest (Values in % of period gain)",
+    x = "Period End Year",
+    y = expression("Regenerated area (km"^2*")"),
+    fill = "Land Cover Class"
   ) +
   theme_classic() +
   theme(legend.position = "bottom")
@@ -312,5 +422,3 @@ ggsave(
   height = 10,
   dpi = 300
 )
-
-message("Transition analysis complete. Figure saved to 'output/forest_transitions_analysis.png'.")

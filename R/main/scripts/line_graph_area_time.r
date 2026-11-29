@@ -50,11 +50,11 @@ p <- ggplot(area_summary, aes(x = date, y = total_area, color = factor(class), g
     labels = id_names
   ) +
   labs(
-    title = "Evolução da Área por Classe de Uso e Cobertura da Terra",
-    subtitle = "Área total (km²) e proporção relativa (%) da paisagem ao longo dos anos",
-    x = "Ano",
-    y = "Área Total (km²)",
-    color = "Classe"
+    title = "Area Evolution by Land Use and Land Cover Class",
+    subtitle = "Total area (km²) and relative proportion (%) of the landscape over the years",
+    x = "Year",
+    y = "Total Area (km²)",
+    color = "Class"
   ) +
   theme_classic(base_size = 12) +
   theme(
@@ -68,4 +68,4 @@ p <- ggplot(area_summary, aes(x = date, y = total_area, color = factor(class), g
 
 print(p)
 
-ggsave("area_classes_evolucao.png", plot = p, width = 16, height = 9, units = "in", dpi = 300, scale = 0.6)
+ggsave("area_classes_evolution.png", plot = p, width = 16, height = 9, units = "in", dpi = 300, scale = 0.6)

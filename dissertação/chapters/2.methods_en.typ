@@ -1,7 +1,7 @@
 #import "temp_conf.typ": *
 #import "../confs/utils.typ": *
 #import "../etc/tables.typ" :*
-#import "../etc/formulas.typ" :*
+#import "../etc/formulas_en.typ" :*
 // Change "Figure" to your desired text (e.g., "Fig." or "Figura")
 #set figure(supplement: [Fig.])
 
@@ -13,7 +13,7 @@
 == Study area and scales of analysis
   The study area comprises the municipalities of Paraopeba and Caetanópolis (Minas Gerais, Brazil), within which the Pontinha Quilombola Territory is located. The community effectively occupies an area of 1,182 hectares—hereafter referred to as Pontinha (occupied area)—embedded within a total territory of 12.4 thousand hectares registered in the Rural Environmental Registry (CAR; code MG-3147402-031B373B36064777A4B3CA5E1F8B5D79) (@fig-area). The quilombola land regularization and titling process has been pending before INCRA under case No. 54170.002490/2004-98 for over two decades. The regional landscape analyzed encompasses the entirety of both municipalities (148,092 ha), situated in the ecotone between the Cerrado and the Atlantic Forest within the Paraopeba River basin.
 
-  #figure(image("images/methods/mapa.png", width:50%), caption: [Study area showing the location of the Pontinha Quilombola Territory in the municipalities of Paraopeba and Caetanópolis, Minas Gerais, Brazil.]) <fig-area>
+  #figure(image("images/en/mapa.png", width:50%), caption: [Study area showing the location of the Pontinha Quilombola Territory in the municipalities of Paraopeba and Caetanópolis, Minas Gerais, Brazil.]) <fig-area>
 
 == Data acquisition
   To analyze the land-use and land-cover time series, we used the cartographic dataset from MapBiomas Collection 11 @souza2020 at a nominal spatial resolution of 30 m.
@@ -42,7 +42,7 @@
 
 == Forest dynamics analysis
   The analysis of temporal forest cover dynamics followed the methodology proposed by #prose(<morales2026>), distinguishing pairwise transitions between successive intervals from the cumulative persistence trajectory across the entire historical series.
-  
+
   Considering that forest cover is dynamic and remnants are at different successional stages, each pixel was initially classified in binary form ($1 = "forest", 0 = "non-forest"$). For each interval between a date $t_n$ and the preceding date $t_(n-1)$, three elementary pairwise events were defined:
   - *Stable forest:* pixels with forest cover present in both $t_(n-1)$ and $t_n$ (@estavel);
   - *Forest gain:* pixels without forest in $t_(n-1)$ that transitioned to forest in $t_n$ (@ganho);
@@ -64,6 +64,13 @@
 
   Because absolute area loss depends on the pre-existing stock of each category, the relative loss rate of each category was calculated by dividing the loss observed during the interval by its respective available area at the beginning of the interval ($t_(n-1)$). Origin transitions of gained forest and destination transitions of lost forest were identified through spatial overlay of land-use and land-cover classes between $t_(n-1)$ and $t_n$. All calculations were performed using the _terra_ package (version 1.9-50) @hijmans2020 in R.
 
+  === Temporal Sensitivity Analysis and Stand Age Tracking
+  Because five-year observation intervals assume linear persistence between successive dates and cannot detect short-lived clearing–regrowth cycles occurring within intermediate years, we conducted a temporal sensitivity analysis using the complete annual MapBiomas Collection 11 series from 1985 to 2025 (41 annual maps and 40 consecutive one-year transitions; full mathematical formulations and annual trajectories are provided in the Supplementary Material, Supplementary Methods, Eqs. S1–S14, and Fig. S1). All annual layers were reclassified and reprojected onto the same 30 m UTM grid (EPSG:31983) prior to applying the same pairwise and cumulative transition equations used in the five-year workflow (Supplementary Methods, Eqs. S1–S8).
+
+  To quantify stand rejuvenation and post-clearing turnover at annual resolution, we tracked continuous vegetation age ($A_n$, in years) at the pixel level across the 41-year series (Supplementary Methods, Eq. S9). Pixels present in the baseline year ($t_0 = 1985$) were assigned an initial age of $A_0 = 1$, and for each subsequent year $t_n$, stand age incremented by one year for surviving pixels ($A_n = (A_(n-1) + 1) dot C_n$, where $C_n in {0, 1}$ denotes native arboreal cover at $t_n$) and reset to zero upon any clearing event. Following @rosa2021, post-1985 regenerating cover in each year was stratified into four stand-age cohorts (`1–5 yr`, `6–10 yr`, `11–20 yr`, and `> 20 yr`) alongside persistent cover maintained continuously since 1985 (Fig. S1a).
+
+  For every annual clearing event between $t_(n-1)$ and $t_n$, we recorded stand age at the time of clearing ($A_(n-1) dot "Loss"_n$; Eq. S10) to isolate ephemeral regeneration cleared within $<= 5$ years of establishment (Eq. S11) and to compare annual stock-relative clearing rates ($"% yr"^(-1)$) and loss contributions between persistent and regenerating stands (Eqs. S12–S14; Fig. S1b–c) @piffer2022. Finally, to test whether the pronounced clearing pulse during 1985–1990—and potential classification uncertainty in the earliest Landsat years—disproportionately influenced long-term rejuvenation estimates, we recalculated cumulative persistence and regeneration trajectories (Eqs. S4–S8) using 1990 as an alternative baseline ($t_0 = 1990$) for both the five-year and annual time series (Supplementary Methods).
+
 == Functional structure analysis of forest patches
   To characterize vegetation fragmentation and reorganization, patch-, class-, and landscape-level metrics were calculated with the _landscapemetrics_ package @landscapemetrics, defining patches using the eight-neighbor rule (queen's case, `directions = 8`).
 
@@ -73,7 +80,7 @@
 
   === Shape Complexity and Isolation
   The patch shape index quantifies the ratio between the observed perimeter and the perimeter of a square of equal area ($"SHAPE" = 0.25 dot p slash sqrt(a)$), equaling 1 for perfectly square patches and increasing progressively with irregularity and edge-effect potential @patton1975.
-  
+
   The degree of isolation was evaluated using the Euclidean nearest-neighbor distance (ENN). Owing to the discrete 30 m grid, the minimum ENN between non-contiguous patches is 60 m (separation by one cell). To characterize proximity at the scale of daily pollinator movement, we evaluated mean ENN and the proportions of forest patches having a neighbor within 100 m and within 200 m.
 
 #[== Reconstruction of 3×3 m resolution land-use and land-cover maps using PlanetScope imagery
