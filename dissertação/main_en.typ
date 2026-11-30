@@ -7,6 +7,8 @@
 
 #set text(lang: "en")
 #show "Caryocar brasiliense": set text(style: "italic")
+
+#show text.where(text: "Abstract "): none
 #show: article.with(
   title: doc-title,
   short-title: [The patterns of land use change in Maroon community of Pontinha, Brazil],
@@ -52,13 +54,17 @@
       address: "Belo Horizonte, MG, Brazil",
     ),
   ),
-  abstract: [
-    *Context:* Native vegetation conversion to pasture, silviculture, and agriculture drives habitat loss and fragmentation in the Cerrado. Apparent stability in total forest cover may conceal profound structural reorganization and forest rejuvenation, directly affecting biodiversity and cultural resources such as pequi (_Caryocar brasiliense_). \
-    *Objectives:* We characterized land-use and land-cover change and structural reorganization of forest remnants in the Pontinha Quilombola Territory landscape (Minas Gerais, Brazil) across nine dates between 1985 and 2025, distinguishing persistent from regenerating forest to evaluate functional habitat loss for pequi pollinators. \
-    *Methods:* Using MapBiomas Collection 11 (30 m) across five-year intervals (1985–2025; 148,092 ha), we quantified landscape composition, transition matrices, loss rates stratified by persistence history, and patch-level structural metrics (number, area, shape, aggregation, and isolation across patch-size classes). \
-    *Results:* Forest cover declined from 22.8% (33,698 ha) to 13.7% (20,252 ha), stabilizing after 1995. Total arboreal native vegetation (forest plus savanna) remained between 19.0% and 20.8% of the landscape. However, large patches (> 400 ha) decreased from 12 to 4, dropping from 43.6% to 11.1% of total forest area, while small patches (< 10 ha) proliferated and aggregation continuously eroded (AI from 87.7% to 83.2%). Persistent forest since 1985 shrank to 58.7% of forest cover, while regenerating forest reached 41.3% (84 km²). In 2020–2025, the loss rate per available area was fourfold higher in regenerating (11.0%) than in persistent forest (2.7%). \
-    *Conclusions:* Apparent cover stability masks extensive forest rejuvenation and structural disintegration into smaller, more isolated, and ephemeral patches. This turnover jeopardizes the habitat network needed by wide-ranging pollinators (nectarivorous bats), demonstrating that legal frameworks protecting isolated individual trees are inadequate without safeguarding landscape spatial configuration.
-  ],
+  abstract: {
+    [*Context:* Conversion of native Neotropical vegetation to pastures, silviculture, and croplands drives habitat loss across the Cerrado–Atlantic Forest ecotone. Apparent stability in total tree cover can conceal structural reorganization and forest rejuvenation, compromising carrying capacity for culturally vital species such as pequi (_Caryocar brasiliense_) and its bat pollinators (_Glossophaga soricina_ and _Anoura geoffroyi_).
+
+    *Objectives:* We evaluated four-decade (1985–2025) native arboreal cover reorganization in the Pontinha landscape (Minas Gerais, Brazil), testing whether net cover stability masks continuous stand rejuvenation and whether quilombola land tenure buffers against clearing relative to topographically matched surroundings.
+
+    *Methods:* Using MapBiomas Collection 11 (30 m resolution), we tracked unified native arboreal cover (Forest + Savanna) across 40 annual transitions (1985–2025), partitioning persistent old-growth stands (since 1985) from secondary regrowth and quantifying annual clearing rates across five tenure zones. Topographic confounding was controlled via 1:1 nearest-neighbor Mahalanobis matching ($3,265$ sample pairs balanced on elevation and slope).
+
+    *Results:* Native arboreal cover declined from $31.13\%$ ($461.08 "km"^2$) in 1985 to $20.47\%$ ($303.16 "km"^2$) in 2025, stabilizing post-1995. However, persistent arboreal cover fell to $50.64\%$ ($153.52 "km"^2$) of standing habitat as post-1985 regrowth reached $49.36\%$ ($149.64 "km"^2$), with $2.4$-fold higher annual clearing rates in regenerating stands (median $4.23\% "yr"^(-1)$) than persistent stands ($1.75\% "yr"^(-1)$). Pooled Rural Environmental Registry (CAR) comparisons showed no overall buffering ($"ATT" = +1.26 "pp"$, $p = 0.2376$), masking sharp internal divergence: the occupied community core (`Ocupada`, $1,182 "ha"$) retained $40.30\%$ arboreal and $22.65\%$ persistent cover in 2025 with minimal silviculture ($0.63\%$), whereas the untitled CAR sector (`CAR_nao_ocupada`) dropped to $22.66\%$ arboreal cover ($14.15\%$ silviculture), converging toward the external matrix.
+
+    *Conclusions:* Net cover stability conceals rapid stand rejuvenation and secondary turnover. Protective buffering depends strictly on _de facto_ collective stewardship, showing that isolated tree-protection laws require collective tenure security and landscape-scale remnant conservation.]
+  },
   keywords: (
     "Forest rejuvenation",
     "Bat pollination",
@@ -68,6 +74,7 @@
     "Caryocar brasiliense",
   ),
 )
+#show text.where(text: "Abstract"): it => it
 
 // Hide drafts and project notes
 #show <skip>: none

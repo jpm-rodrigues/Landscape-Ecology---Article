@@ -1,5 +1,5 @@
-#import "/dissertação/confs/temp_conf.typ" : *
-#import "/dissertação/chapters/material suplementar/Tables and images.typ" : *
+#import "../confs/temp_conf.typ" : *
+// #import "material suplementar/Tables and images.typ" : *
 
 #set text(lang: "en")
 
