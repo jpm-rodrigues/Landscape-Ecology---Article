@@ -115,11 +115,6 @@ $ P_("pers", n) = frac("Area"("Persistent Loss"_n), "Area"("Loss"_n)) times 100,
 
 Finally, to test whether the pronounced clearing pulse between 1985 and 1990—and potential classification uncertainty during the earliest Landsat years—disproportionately influenced cumulative rejuvenation estimates, we re-executed @eq-s-pers0 through @eq-s-regenloss using 1990 as an alternative baseline ($t_0 = 1990$) for both the five-year ($1990$–$2025$, $7$ intervals) and annual ($1990$–$2025$, $35$ transitions) time series.
 
-#figure(
-  image("../images/en/fig_rosa2021_rejuvenation_annual.png", width: 95%),
-  caption: [Annual arboreal cover composition, stand-age structure, and clearing vulnerability across the Paraopeba–Caetanópolis landscape (1985–2025), adapted from the analytical framework of @rosa2021. *A* Stacked area of persistent arboreal cover (since 1985) and regenerating stands stratified by age cohort (`1–5 yr`, `6–10 yr`, `11–20 yr`, and `> 20 yr`), overlaid with total arboreal cover (dashed line). *B* Annual arboreal gain ($+"km"^2 "yr"^(-1)$) versus clearing ($-"km"^2 "yr"^(-1)$) partitioned into persistent and regenerating losses. *C* Annual stock-relative clearing rate ($% "yr"^(-1)$) for regenerating versus persistent stands (dashed horizontal lines denote 1987–2025 medians).]
-) <fig-s-rejuvenation>
-
 // =============================================================================
 // Embedded Standalone Bibliography
 // =============================================================================
