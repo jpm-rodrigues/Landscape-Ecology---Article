@@ -108,12 +108,7 @@ Ao Território Quilombola de Pontinha pelo acolhimento e partilha de saberes. À
 
 
 #bibliography(
-  (
-    "refs/1.intro_en.bib",
-    "refs/2.methods_en.bib",
-    "refs/3.results_en.bib",
-    "refs/4.discussion_en.bib",
-    ),
+  "refs.bib",
   title: "Referências Bibliográficas",
   full: false
 )
